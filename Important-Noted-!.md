@@ -1,4 +1,4 @@
-## Use pool memory to your response buffer.
+## 1. Use pool memory to your response buffer.
 ```c
 char* resp = (char*)ngx_http_c_func_pcalloc(ctx, output.size() + 1);
 
@@ -14,3 +14,6 @@ ngx_http_c_func_write_resp(
 
 ngx_http_c_func_log(debug, ctx, "===Done Response===");
 ```
+
+## 2. How many worker process, how many application initialing
+As long as you have N(>1) worker process, your applications will be duplicated N times.
