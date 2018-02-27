@@ -15,5 +15,5 @@ ngx_http_c_func_write_resp(
 ngx_http_c_func_log(debug, ctx, "===Done Response===");
 ```
 
-## 2. How many worker process, how many application initialing
+## 2. Application duplicated by worker process count
 As long as you have N(>1) worker process, your applications will be duplicated N times.
