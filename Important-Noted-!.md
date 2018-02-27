@@ -36,7 +36,7 @@ void my_app_simple_post(ngx_http_c_func_ctx_t *ctx) {
 }
 ```
 
-## 5. `ngx_http_c_func_init` and `ngx_http_c_func_exit` are reserved function name and they will be triggered when starting nginx and stopping nginx
+## 5. `ngx_http_c_func_init` and `ngx_http_c_func_exit` are reserved function name of each application and they will be triggered when starting nginx and stopping nginx
 ```c
 void ngx_http_c_func_init(ngx_http_c_func_ctx_t* ctx) {
     ngx_http_c_func_log(info, ctx, "%s", "Starting The Application");
