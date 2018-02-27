@@ -35,3 +35,15 @@ void my_app_simple_post(ngx_http_c_func_ctx_t *ctx) {
     );
 }
 ```
+
+## 5. ngx_http_c_func_init and ngx_http_c_func_exit will be trigger when starting nginx and stopping nginx
+```c
+void ngx_http_c_func_init(ngx_http_c_func_ctx_t* ctx) {
+    ngx_http_c_func_log(info, ctx, "%s", "Starting The Application");
+    is_service_on=1;
+}
+void ngx_http_c_func_exit(ngx_http_c_func_ctx_t* ctx) {
+    ngx_http_c_func_log(info, ctx, "%s\n", "Shutting down The Application");
+    is_service_on = 0;
+}
+```
