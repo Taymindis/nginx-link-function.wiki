@@ -1,4 +1,4 @@
-## Allocate memory to your response buffer before response if the output is not stack memory
+## Use pool memory to your response buffer.
 ```c
 char* resp = (char*)ngx_http_c_func_pcalloc(ctx, output.size() + 1);
 
