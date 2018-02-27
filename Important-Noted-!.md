@@ -22,3 +22,16 @@ As long as you have N(>1) worker process, your applications will be duplicated N
 ngx_http_c_func_module.h is essential header for your application. Install it into your header folders, for e.g `(/usr/local/include)`
 
 ## 4. `ngx_http_c_func_ctx_t *ctx` is the only parameter for function creating.
+```c
+void my_app_simple_post(ngx_http_c_func_ctx_t *ctx) {
+    ngx_http_c_func_log_info(ctx, "Calling back and log from my_app_simple_post");
+
+    ngx_http_c_func_write_resp(
+        ctx,
+        202,
+        "202 Accepted and Processing",
+        "text/plain",
+        ctx->req_body
+    );
+}
+```
