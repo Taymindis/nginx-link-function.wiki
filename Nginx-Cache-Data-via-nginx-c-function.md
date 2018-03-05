@@ -29,7 +29,9 @@ extern void* ngx_http_c_func_cache_put(void *shared_mem, const char* key, void* 
 extern void ngx_http_c_func_cache_remove(void *shared_mem, const char* key);
 ```
 
-```extern void* ngx_http_c_func_cache_new(void *shared_mem, const char* key, size_t size);```
+```c
+extern void* ngx_http_c_func_cache_new(void *shared_mem, const char* key, size_t size);
+```
 - This function is auto malloc the memory from shared_mem. it is more convenient for simple data type caching.
 
 
@@ -38,15 +40,17 @@ extern void ngx_http_c_func_cache_remove(void *shared_mem, const char* key);
 static void* my_own_shared_mem = NULL;
 
 void ngx_http_c_func_init(ngx_http_c_func_ctx_t *ctx)  {
- my_own_shared_mem = ctx->shared_mem; // this pointer is always same across all the apps and process, put it in your local usage
-
-char* my_value = ngx_http_c_func_cache_new(my_own_shared_mem, "my_key", 100 * sizeof(char));
-strcpy(my_value, "This value will store in my_own_shared_mem with my_key");
-char *get_value;
-if( (get_value = ngx_http_c_func_cache_get(my_own_shared_mem, "my_key")) != NULL) {
+    // this pointer is always same across 
+    // all the apps and process, put it in your local usage
+    my_own_shared_mem = ctx->shared_mem; 
+    ngx_http_c_func_shmtx_lock(my_own_shared_mem);
+    char* my_value = ngx_http_c_func_cache_new(my_own_shared_mem, "my_key", 100 * sizeof(char));
+    strcpy(my_value, "This value will store in my_own_shared_mem with my_key");
+    char *get_value;
+    if( (get_value = ngx_http_c_func_cache_get(my_own_shared_mem, "my_key")) != NULL) {
       ngx_http_c_func_log(info, ctx,  "my_key=%s\n", get_value);
-}
-
+    }
+    ngx_http_c_func_shmtx_unlock(my_own_shared_mem);
 
 }
 
