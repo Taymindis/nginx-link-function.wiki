@@ -3,12 +3,12 @@
 ```c
 extern void ngx_http_c_func_shmtx_lock(void *shared_mem);
 ```
-- it actually lock the worker/thread process, we don't really use it if the worker process has only 1
+- it locks the worker/thread process, we don't really use it if the worker process has only 1
 
 ```c
 extern void ngx_http_c_func_shmtx_unlock(void *shared_mem);
 ```
-- it unock the worker/thread process, we don't really use it if the worker process has only 1
+- it unlocks the worker/thread process, we don't really use it if the worker process has only 1
 
 ```c
 extern void* ngx_http_c_func_shm_alloc(void *shared_mem, size_t size);
