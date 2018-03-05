@@ -1,0 +1,46 @@
+### As you can see, there are some functionality is regarding the caching, it actually using the shared memory across the nginx-c-function apps
+
+`extern void ngx_http_c_func_shmtx_lock(void *shared_mem);`
+- it actually lock the worker/thread process, we don't really use it if the worker process has only 1
+
+`extern void ngx_http_c_func_shmtx_unlock(void *shared_mem);`
+- it unock the worker/thread process, we don't really use it if the worker process has only 1
+
+`extern void* ngx_http_c_func_shm_alloc(void *shared_mem, size_t size);`
+- it malloc the memory from shared_mem, therefore, this memory is on cache and allow to use across the apps.
+
+`extern void ngx_http_c_func_shm_free(void *shared_mem, void *ptr);`
+- it free the memory from shared_mem
+
+
+
+##### The interface below is using for cache key value concept, it cache the data across the apps if you malloc from shared_memory.
+```c
+extern void* ngx_http_c_func_cache_get(void *shared_mem, const char* key);
+extern void* ngx_http_c_func_cache_put(void *shared_mem, const char* key, void* value);
+extern void ngx_http_c_func_cache_remove(void *shared_mem, const char* key);
+```
+
+```extern void* ngx_http_c_func_cache_new(void *shared_mem, const char* key, size_t size);```
+- This function is auto malloc the memory from shared_mem. it is more convenient for simple data type caching.
+
+
+### Example
+```c
+static void* my_own_shared_mem = NULL;
+
+void ngx_http_c_func_init(ngx_http_c_func_ctx_t *ctx)  {
+ my_own_shared_mem = ctx->shared_mem; // this pointer is always same across all the apps and process, put it in your local usage
+
+char* my_value = ngx_http_c_func_cache_new(my_own_shared_mem, "my_key", 100 * sizeof(char));
+strcpy(my_value, "This value will store in my_own_shared_mem with my_key");
+char *get_value;
+if( (get_value = ngx_http_c_func_cache_get(my_own_shared_mem, "my_key")) != NULL) {
+      ngx_http_c_func_log(info, ctx,  "my_key=%s\n", get_value);
+}
+
+
+}
+
+
+
