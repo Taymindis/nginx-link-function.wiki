@@ -1,15 +1,23 @@
 ### As you can see, there are some functionality is regarding the caching, it actually using the shared memory across the nginx-c-function apps
 
-`extern void ngx_http_c_func_shmtx_lock(void *shared_mem);`
+```c
+extern void ngx_http_c_func_shmtx_lock(void *shared_mem);
+```
 - it actually lock the worker/thread process, we don't really use it if the worker process has only 1
 
-`extern void ngx_http_c_func_shmtx_unlock(void *shared_mem);`
+```c
+extern void ngx_http_c_func_shmtx_unlock(void *shared_mem);
+```
 - it unock the worker/thread process, we don't really use it if the worker process has only 1
 
-`extern void* ngx_http_c_func_shm_alloc(void *shared_mem, size_t size);`
+```c
+extern void* ngx_http_c_func_shm_alloc(void *shared_mem, size_t size);
+```
 - it malloc the memory from shared_mem, therefore, this memory is on cache and allow to use across the apps.
 
-`extern void ngx_http_c_func_shm_free(void *shared_mem, void *ptr);`
+```c
+extern void ngx_http_c_func_shm_free(void *shared_mem, void *ptr);
+```
 - it free the memory from shared_mem
 
 
