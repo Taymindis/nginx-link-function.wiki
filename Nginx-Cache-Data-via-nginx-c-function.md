@@ -12,11 +12,13 @@ extern void ngx_http_c_func_shmtx_unlock(void *shared_mem);
 
 ```c
 extern void* ngx_http_c_func_shm_alloc(void *shared_mem, size_t size);
+extern void* ngx_http_c_func_shm_alloc_locked(void *shared_mem, size_t size);
 ```
 - it malloc the memory from shared_mem, therefore, this memory is on cache and allow to use across the apps.
 
 ```c
 extern void ngx_http_c_func_shm_free(void *shared_mem, void *ptr);
+extern void ngx_http_c_func_shm_free_locked(void *shared_mem, void *ptr);
 ```
 - it free the memory from shared_mem
 
@@ -26,7 +28,7 @@ extern void ngx_http_c_func_shm_free(void *shared_mem, void *ptr);
 ```c
 extern void* ngx_http_c_func_cache_get(void *shared_mem, const char* key);
 extern void* ngx_http_c_func_cache_put(void *shared_mem, const char* key, void* value);
-extern void ngx_http_c_func_cache_remove(void *shared_mem, const char* key);
+extern void* ngx_http_c_func_cache_remove(void *shared_mem, const char* key);
 ```
 
 ```c
