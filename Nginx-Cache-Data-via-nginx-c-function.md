@@ -47,6 +47,8 @@ ngx_http_c_func_shm_size 512m;
 
 ```
 
+##### The code below is the sample of how you implement the cache in your apps.
+
 ```c
 static void* my_own_shared_mem = NULL;
 
