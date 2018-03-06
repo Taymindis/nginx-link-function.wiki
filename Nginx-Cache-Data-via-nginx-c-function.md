@@ -37,7 +37,16 @@ extern void* ngx_http_c_func_cache_new(void *shared_mem, const char* key, size_t
 - This function is auto malloc the memory from shared_mem. it is more convenient for simple data type caching.
 
 
-### Example
+### Example Code
+##### Specified the memory size in your nginx http block.
+```
+http {
+...
+ngx_http_c_func_shm_size 512m;
+...
+
+```
+
 ```c
 static void* my_own_shared_mem = NULL;
 
