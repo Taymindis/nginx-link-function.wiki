@@ -1,4 +1,4 @@
-## 1. Use pool memory to your response buffer.
+## 1. Use nginx pool memory for your memory allocation.
 ```c
 char* resp = (char*)ngx_http_c_func_pcalloc(ctx, output.size() + 1);
 
