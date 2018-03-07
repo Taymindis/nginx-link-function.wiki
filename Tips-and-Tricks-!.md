@@ -16,7 +16,7 @@ ngx_http_c_func_log(debug, ctx, "===Done Response===");
 ```
 
 ## 2. Application duplicated by worker process count
-As long as you have N(>1) worker process, your applications will be duplicated N times.
+As long as you have N(>1) worker process, your applications will be duplicated N times, Therefore, you need share_memory for sharing the content across multiple workers
 
 ## 3. Install header file before implement your application.
 ngx_http_c_func_module.h is essential header for your application. Install it into your header folders, for e.g `(/usr/local/include)`
