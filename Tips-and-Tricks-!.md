@@ -1,4 +1,4 @@
-## 1. Use nginx pool memory for your memory allocation.
+## 1. Use nginx pool memory for your internal memory allocation.
 ```c
 char* resp = (char*)ngx_http_c_func_pcalloc(ctx, output.size() + 1);
 
@@ -15,13 +15,19 @@ ngx_http_c_func_write_resp(
 ngx_http_c_func_log(debug, ctx, "===Done Response===");
 ```
 
-## 2. Application duplicated by worker process count
+## 2. using share memory pool if you want to keep the value or share the value among the apps.
+```c
+extern void* ngx_http_c_func_shm_alloc(void *shared_mem, size_t size);
+extern void* ngx_http_c_func_shm_alloc_locked(void *shared_mem, size_t size);
+```
+
+## 3. Application duplicated by worker process count
 As long as you have N(>1) worker process, your applications will be duplicated N times, Therefore, you need share_memory for sharing the content across multiple workers
 
-## 3. Install header file before implement your application.
+## 4. Install header file before implement your application.
 ngx_http_c_func_module.h is essential header for your application. Install it into your header folders, for e.g `(/usr/local/include)`
 
-## 4. `ngx_http_c_func_ctx_t *ctx` is the only parameter for function creating.
+## 5. `ngx_http_c_func_ctx_t *ctx` is the only parameter for function creating.
 ```c
 void my_app_simple_post(ngx_http_c_func_ctx_t *ctx) {
     ngx_http_c_func_log_info(ctx, "Calling back and log from my_app_simple_post");
@@ -36,7 +42,7 @@ void my_app_simple_post(ngx_http_c_func_ctx_t *ctx) {
 }
 ```
 
-## 5. `ngx_http_c_func_init` and `ngx_http_c_func_exit` are reserved function name of each application and they will be triggered when starting nginx and stopping nginx
+## 6. `ngx_http_c_func_init` and `ngx_http_c_func_exit` are reserved function name of each application and they will be triggered when starting nginx and stopping nginx
 ```c
 void ngx_http_c_func_init(ngx_http_c_func_ctx_t* ctx) {
     ngx_http_c_func_log(info, ctx, "%s", "Starting The Application");
@@ -46,10 +52,4 @@ void ngx_http_c_func_exit(ngx_http_c_func_ctx_t* ctx) {
     ngx_http_c_func_log(info, ctx, "%s\n", "Shutting down The Application");
     is_service_on = 0;
 }
-```
-
-## 6. using share memory pool if you want to keep the value or share the value among the apps.
-```c
-extern void* ngx_http_c_func_shm_alloc(void *shared_mem, size_t size);
-extern void* ngx_http_c_func_shm_alloc_locked(void *shared_mem, size_t size);
 ```
