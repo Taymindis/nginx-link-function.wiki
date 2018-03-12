@@ -47,3 +47,9 @@ void ngx_http_c_func_exit(ngx_http_c_func_ctx_t* ctx) {
     is_service_on = 0;
 }
 ```
+
+## 6. using share memory pool if you want to keep the value or share the value among the apps.
+```c
+extern void* ngx_http_c_func_shm_alloc(void *shared_mem, size_t size);
+extern void* ngx_http_c_func_shm_alloc_locked(void *shared_mem, size_t size);
+```
