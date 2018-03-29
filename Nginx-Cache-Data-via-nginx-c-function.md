@@ -1,7 +1,7 @@
 ## When to use
 * when sharing the memory with other apps under same nginx.
 * when more than 1 workers running. (If this is the case, preferred using 1 worker with multiple connections to handle the load as we don't need to share memory, normal memory allocation will do the job)
-* Cache key is only allowed string literal by far(does not accept memory allocation for cache key)
+* Cache key is only allowed string literal by far(does not ACCEPT memory allocation for cache key)
 
 ### As you can see, there are some functionality is regarding the caching, it actually using the shared memory across the nginx-c-function apps
 
