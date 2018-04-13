@@ -53,3 +53,22 @@ void ngx_http_c_func_exit(ngx_http_c_func_ctx_t* ctx) {
     is_service_on = 0;
 }
 ```
+
+## 7. `ngx_http_c_func_set_resp_var` is the method when you just want to store your content to your desired variable which specified in nginx.conf like `ngx_http_c_func_call "get_user_name_by_user_id" respTo=respUserName`;
+```c
+void get_user_name_by_user_id(ngx_http_c_func_ctx_t* ctx) {
+    ngx_http_c_func_log(info, ctx, "%s", "Starting looking for detail");
+    
+    char *resp_content;
+    char *user_name= get_details_by_user_id((char*) ngx_http_c_func_get_query_param(ctx, "userId"));
+    if(user_name) {
+      resp_content= (char*)ngx_http_c_func_pcalloc(ctx, sizeof(char) * (strlen(user_name)+1));
+      strcpy(resp_content, user_name)
+    }else {      
+      resp_content= (char*)ngx_http_c_func_pcalloc(ctx, sizeof("NO DATA")));
+      strcpy(resp_content, "NO DATA");
+    }
+    
+    ngx_http_c_func_set_resp_var(ctx, resp_content);
+}
+```
