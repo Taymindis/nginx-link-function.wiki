@@ -72,3 +72,17 @@ void get_user_name_by_user_id(ngx_http_c_func_ctx_t* ctx) {
     ngx_http_c_func_set_resp_var(ctx, resp_content);
 }
 ```
+
+## 8. `ngx_http_c_func_strdup` is the best method to duplicate a copy of content without, you do not need to free the content as nginx pool will handle it
+```c
+void get_user_name_by_user_id(ngx_http_c_func_ctx_t* ctx) {
+    ngx_http_c_func_log(info, ctx, "%s", "Starting looking for detail");
+    
+    char *user_name= get_details_by_user_id((char*) ngx_http_c_func_get_query_param(ctx, "userId"));
+    if(user_name) {
+      ngx_http_c_func_set_resp_var(ctx, ngx_http_c_func_strdup(ctx, user_name));
+    }else {
+      ngx_http_c_func_set_resp_var(ctx, ngx_http_c_func_strdup(ctx, "NO DATA"));
+    }
+}
+```
