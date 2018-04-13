@@ -57,7 +57,7 @@ void ngx_http_c_func_exit(ngx_http_c_func_ctx_t* ctx) {
 ## 7. `ngx_http_c_func_set_resp_var` is the method when you just want to store your content to your desired variable which specified in nginx.conf like `ngx_http_c_func_call "get_user_name_by_user_id" respTo=respUserName`;
 ```c
 void get_user_name_by_user_id(ngx_http_c_func_ctx_t* ctx) {
-    ngx_http_c_func_log(info, ctx, "%s", "Starting looking for detail");
+    ngx_http_c_func_log(info, ctx, "%s", "looking for detail");
     
     char *resp_content;
     char *user_name= get_details_by_user_id((char*) ngx_http_c_func_get_query_param(ctx, "userId"));
@@ -76,7 +76,7 @@ void get_user_name_by_user_id(ngx_http_c_func_ctx_t* ctx) {
 ## 8. `ngx_http_c_func_strdup` is the best method to duplicate a copy of content, you do not need to free the content as nginx pool will handle it
 ```c
 void get_user_name_by_user_id(ngx_http_c_func_ctx_t* ctx) {
-    ngx_http_c_func_log(info, ctx, "%s", "Starting looking for detail");
+    ngx_http_c_func_log(info, ctx, "%s", "looking for detail");
     
     char *user_name= get_details_by_user_id((char*) ngx_http_c_func_get_query_param(ctx, "userId"));
     if(user_name) {
