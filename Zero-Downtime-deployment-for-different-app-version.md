@@ -22,4 +22,4 @@ from `ngx_http_c_func_link_lib "/etc/nginx/apps/myApp-1.0.0.so";` to `ngx_http_c
 
 ## 5. then reload nginx by `sudo nginx -s reload`
 
-## 6. Congratulation!, you have just done the zero deployment. Now you can safely backup/archive/delete your old version of your app.
+## 6. Congratulation! you have just done the zero deployment. Now you can safely backup/archive/delete your old version of your app.
