@@ -18,7 +18,7 @@ server {
 ## 3. Then start the nginx.
 
 ## 4. Somehow you have built new version of your application, then you named it as "myApp-2.0.0.so" which you stored it at "/etc/nginx/apps/myApp-2.0.0.so", then please go to nginx and change the content below
-from `ngx_http_c_func_link_lib "/etc/nginx/apps/myApp-1.0.0.so";` to `ngx_http_c_func_link_lib "/etc/nginx/apps/myApp-2.0.0.so";
+from `ngx_http_c_func_link_lib "/etc/nginx/apps/myApp-1.0.0.so";` to `ngx_http_c_func_link_lib "/etc/nginx/apps/myApp-2.0.0.so"`;
 
 ## 5. then reload nginx by `sudo nginx -s reload`
 
