@@ -3,16 +3,6 @@
 char* resp = (char*)ngx_http_c_func_pcalloc(ctx, output.size() + 1);
 
 strcpy(resp, output.c_str());
-
-ngx_http_c_func_write_resp(
-    ctx,
-    200,
-    NULL,
-    ngx_http_c_func_content_type_json,
-    resp
-    );
-
-ngx_http_c_func_log(debug, ctx, "===Done Response===");
 ```
 
 ## 2. using share memory pool if you want to keep the value or share the value among the apps.
@@ -54,7 +44,20 @@ void ngx_http_c_func_exit(ngx_http_c_func_ctx_t* ctx) {
 }
 ```
 
-## 7. `ngx_http_c_func_set_resp_var` is the method when you just want to store your content to your desired variable which specified in nginx.conf like `ngx_http_c_func_call "get_user_name_by_user_id" respTo=respUserName`;
+## 7. not need to worry your memory will leak, every response will be duplicated the content
+```c
+ngx_http_c_func_write_resp(
+    ctx,
+    200,
+    NULL,
+    ngx_http_c_func_content_type_json,
+    "{'big_json_dump':'.........................'}"
+    );
+
+ngx_http_c_func_log(debug, ctx, "===Done Response===");
+```
+
+## 8. `ngx_http_c_func_set_resp_var` is the method when you just want to store your content to your desired variable which specified in nginx.conf like `ngx_http_c_func_call "get_user_name_by_user_id" respTo=respUserName`;
 ```c
 void get_user_name_by_user_id(ngx_http_c_func_ctx_t* ctx) {
     ngx_http_c_func_log(info, ctx, "%s", "looking for detail");
@@ -73,7 +76,7 @@ void get_user_name_by_user_id(ngx_http_c_func_ctx_t* ctx) {
 }
 ```
 
-## 8. `ngx_http_c_func_strdup` is the best method to duplicate a copy of content, you do not need to free the content as nginx pool will handle it
+## 9. `ngx_http_c_func_strdup` is the best method to duplicate a copy of content, you do not need to free the content as nginx pool will handle it
 ```c
 void get_user_name_by_user_id(ngx_http_c_func_ctx_t* ctx) {
     ngx_http_c_func_log(info, ctx, "%s", "looking for detail");
