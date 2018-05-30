@@ -1,4 +1,4 @@
-# nginx-C-function with AIO threads request feature (only applicable with version 1.13.4 and above)
+### nginx-C-function with AIO threads request feature (only applicable with version 1.13.4 and above)
 
 sometimes the a worker process the heavy app request might slow down the performance due to synchronize process.
 
@@ -21,7 +21,6 @@ http {
         }
     }
 }
-
-
-
 ````
+
+#### Now your app can accept more than one request from client, enjoy :)
