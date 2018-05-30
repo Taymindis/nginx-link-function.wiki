@@ -1,8 +1,9 @@
 ### nginx-C-function with AIO threads request feature (only applicable with version 1.13.4 and above)
 
-sometimes the a worker process the heavy app request might slow down the performance due to synchronize process.
+sometimes one worker only can process one request per time, what if process the heavy app request might slow down the performance due to synchronize process.
 
-enable the multithreading request, just recompile your nginx by using --with-threads.
+Resolution:- 
+enable the multi threading request, just recompile your nginx by using --with-threads.
 
 After installed, enable the multithread in your server block
 
@@ -24,3 +25,5 @@ http {
 ````
 
 #### Now your app can accept more than one request from client, enjoy :)
+
+Compilation References: https://www.nginx.com/blog/thread-pools-boost-performance-9x/
