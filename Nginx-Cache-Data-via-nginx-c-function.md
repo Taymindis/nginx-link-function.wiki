@@ -8,12 +8,12 @@
 ```c
 extern void ngx_http_c_func_shmtx_lock(void *shared_mem);
 ```
-- it locks the worker/thread/application process, we don't really use it if the worker process has only 1 or only single application on running
+- it locks the worker/thread/application process, we don't really use it if only single worker is running
 
 ```c
 extern void ngx_http_c_func_shmtx_unlock(void *shared_mem);
 ```
-- it locks the worker/thread/application process, we don't really use it if the worker process has only 1 or only single application on running
+- it locks the worker/thread/application process, we don't really use it if only single worker is running
 
 ```c
 extern void* ngx_http_c_func_shm_alloc(void *shared_mem, size_t size);
