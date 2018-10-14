@@ -1,3 +1,7 @@
+## Purpose
+
+nginx-c-function is also using nginx shm to do key-value(hashing) map cache, the data is being use across the workers to ensure high available.
+
 ## When to use
 * when sharing the memory with other apps under same nginx.
 * when more than 1 workers running. (If this is the case, preferred using 1 worker with multiple connections to handle the load as we don't need to share memory, normal memory allocation will do the job)
