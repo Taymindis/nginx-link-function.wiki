@@ -23,14 +23,29 @@ extern void ngx_http_c_func_shmtx_unlock(void *shared_mem);
 extern void* ngx_http_c_func_shm_alloc(void *shared_mem, size_t size);
 extern void* ngx_http_c_func_shm_alloc_locked(void *shared_mem, size_t size);
 ```
-- it malloc the memory from shared_mem, therefore, this memory is on cache and allow to use across the apps.
+- it malloc the memory from shared_mem, therefore, this memory is on cache and allow to use across the apps, `_locked` means it's allocating under locked condition.
 
 ```c
 extern void ngx_http_c_func_shm_free(void *shared_mem, void *ptr);
 extern void ngx_http_c_func_shm_free_locked(void *shared_mem, void *ptr);
+`_locked` means it's free under locked condition.
 ```
 - it free the memory from shared_mem
 
+Wrong implementation
+```c
+
+ngx_http_c_func_shmtx_lock(ctx->shared_mem); // you have locked
+ngx_http_c_func_shm_alloc(ctx->shared_mem, sizeof(int)); // you locked again, which is wrong!!
+
+```
+
+Correct implementation
+```c
+ngx_http_c_func_shmtx_lock(ctx->shared_mem); // you have locked
+ngx_http_c_func_shm_alloc_locked(ctx->shared_mem, sizeof(int)); // you are allocating under locked condition which is correct
+ngx_http_c_func_shmtx_unlock(ctx->shared_mem);
+```
 
 
 ##### The interface below is using for cache key value concept, it cache the data across the apps if you malloc from shared_memory.
