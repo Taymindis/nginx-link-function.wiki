@@ -75,6 +75,18 @@ void get_user_name_by_user_id(ngx_http_c_func_ctx_t* ctx) {
     ngx_http_c_func_set_resp_var(ctx, resp_content, strlen(user_name));
 }
 ```
+For e.g. If you want to get the user name from you application, and use this user name proxy pass to other server, respTo= might be your choice.
+
+```nginx
+
+location /getProfile {
+ `ngx_http_c_func_call "get_user_name_by_user_id" respTo=userName`
+
+ proxy_pass http://my_next_server?userName=$userName;
+
+}
+
+```
 
 ## 9. `ngx_http_c_func_strdup` is the best method to duplicate a copy of content, you do not need to free the content as nginx pool will handle it
 ```c
