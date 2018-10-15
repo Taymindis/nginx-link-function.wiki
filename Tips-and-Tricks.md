@@ -72,7 +72,7 @@ void get_user_name_by_user_id(ngx_http_c_func_ctx_t* ctx) {
       strcpy(resp_content, "NO DATA");
     }
     
-    ngx_http_c_func_set_resp_var(ctx, resp_content);
+    ngx_http_c_func_set_resp_var(ctx, resp_content, strlen(user_name));
 }
 ```
 
@@ -83,9 +83,9 @@ void get_user_name_by_user_id(ngx_http_c_func_ctx_t* ctx) {
     
     char *user_name= get_details_by_user_id((char*) ngx_http_c_func_get_query_param(ctx, "userId"));
     if(user_name) {
-      ngx_http_c_func_set_resp_var(ctx, ngx_http_c_func_strdup(ctx, user_name));
+      ngx_http_c_func_set_resp_var(ctx, user_name, strlen(user_name));
     }else {
-      ngx_http_c_func_set_resp_var(ctx, ngx_http_c_func_strdup(ctx, "NO DATA"));
+      ngx_http_c_func_set_resp_var(ctx, "NO DATA", sizeof("NO DATA") - 1);
     }
 }
 ```
