@@ -23,7 +23,7 @@ http {
     }
 }
 ````
-[Full Sample Config with aio threads](https://github.com/Taymindis/sample-ngx-cfunc-project/blob/master/ngx-cfunc-ggl-direction/SampleNginxConfig.conf)
+[Full Sample Config with aio threads](https://github.com/Taymindis/sample-ngx-cfunc-project/blob/master/ngx-cfunc-ggl-direction/SampleNginxConfig-aio-threads.conf)
 
 #### Now your app can accept more than one request from client, enjoy :)
 
