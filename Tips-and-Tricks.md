@@ -81,8 +81,7 @@ For e.g. If you want to get the user name from you application, and use this use
 
 location /getProfile {
  ngx_http_c_func_call get_user_name_by_user_id respTo=userName;
- proxy_pass http://my_next_server?userName=$userName;
-
+ proxy_pass http://my_next_server/getProfileByName?userName=$userName;
 }
 
 ```
