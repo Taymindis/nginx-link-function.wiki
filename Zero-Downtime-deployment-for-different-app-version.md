@@ -24,4 +24,4 @@ from `ngx_http_c_func_link_lib "/etc/nginx/apps/myApp-1.0.0.so";` to `ngx_http_c
 
 ## 6. Congratulation! you have just done the zero deployment. Now you can safely backup/archive/delete your old version of your app.
 
-## 7. Caution! Please do not direct overwrite the new .so application to current one while nginx is running, it will crash the nginx module, please follow step 1 to 6 to achieve the deployment
+_## 7. Caution! Please do not direct overwrite the new .so application to current one while nginx is running, it will crash the nginx module, please follow step 1 to 6 to achieve the deployment_
