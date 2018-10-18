@@ -18,39 +18,47 @@ ngx_http_c_func_call myCall respTo=myCallResult;
 ```nginx
  
 server {
+       listen       8888;
+       server_name  somename  alias  another.alias;
+      location / {
+           root   html;
+           index  index.html index.htm;
+      }
 
-	listen 8888;
-	server_name somename alias another.alias;
-	location / {
+      ngx_http_c_func_link_lib '/etc/nginx/apps/librequestfilter.so';
 
-		root html;
-		index index.html index.htm;
-	}
+      location /proxy_endpoint {
+        if ( $arg_rs = "passed" ) {
+          return 200 $arg_rs;
+        }
+        if ( $arg_rs = "failed" ) {
+          return 405 $arg_rs;
+        }
+        return 405 $arg_rs;
 
-	ngx_http_c_func_link_lib '/etc/nginx/apps/librequestfilter.so';
+      }
 
-	location /proxy_endpoint {
+      location /proxy_filter {
+        ngx_http_c_func_call 'tryRequestFilter' respTo=filterRs;
+        proxy_pass http://127.0.0.1:8888/proxy_endpoint?rs=$filterRs;           
 
-		return 200 $arg_rs;
-	}
+      }
 
-	location /proxy_filter {
 
-		ngx_http_c_func_call 'tryRequestFilter' respTo=filterRs;
+       location /livetraffic-service/rest/getRoute {
+          access_log  logs/access.log  main;
+          return 200 "DONE";
+       }
 
-		if ( $filterRs = "passed" ) {
+       location /status {
+          access_log off;
 
-			proxy_pass http://127.0.0.1:8888/proxy_endpoint?rs=$filterRs;
-		}
-
-		if ( $filterRs = "failed" ) {
-
-			return 405 $filterRs;
-		}
-		return 405 $filterRs;
-
-	}
-}
+          vhost_traffic_status_bypass_limit on;
+          vhost_traffic_status_bypass_stats on;
+          vhost_traffic_status_display;
+          vhost_traffic_status_display_format html;
+       }
+    }
 
 ```
 
