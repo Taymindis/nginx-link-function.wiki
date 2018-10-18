@@ -19,7 +19,7 @@ ngx_http_c_func_call myCall respTo=myCallResult;
  
 server {
 
-	listen 9898;
+	listen 8888;
 	server_name somename alias another.alias;
 	location / {
 
@@ -31,21 +31,24 @@ server {
 
 	location /proxy_endpoint {
 
-		if ( $arg_rs = "passed" ) {
-
-			return 200 $arg_rs;
-		}
-
-		if ( $arg_rs = "failed" ) {
-
-			return 405 $arg_rs;
-		}
-		return 405 $arg_rs;
+		return 200 $arg_rs;
 	}
+
 	location /proxy_filter {
 
 		ngx_http_c_func_call 'tryRequestFilter' respTo=filterRs;
-		proxy_pass http://127.0.0.1:9898/proxy_endpoint?rs=$filterRs;
+
+		if ( $filterRs = "passed" ) {
+
+			proxy_pass http://127.0.0.1:8888/proxy_endpoint?rs=$filterRs;
+		}
+
+		if ( $filterRs = "failed" ) {
+
+			return 405 $filterRs;
+		}
+		return 405 $filterRs;
+
 	}
 }
 
