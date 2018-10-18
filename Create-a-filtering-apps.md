@@ -31,12 +31,12 @@ server {
 
 	location /proxy_endpoint {
 
-		if ( $arg_rs = "PASSED" ) {
+		if ( $arg_rs = "passed" ) {
 
 			return 200 $arg_rs;
 		}
 
-		if ( $arg_rs = "FAILED" ) {
+		if ( $arg_rs = "failed" ) {
 
 			return 405 $arg_rs;
 		}
