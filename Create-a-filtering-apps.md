@@ -38,7 +38,6 @@ ngx_http_c_func_call myCall respTo=myCallResult;
       }
       location /proxy_filter {
         ngx_http_c_func_call 'tryRequestFilter' respTo=filterRs;
-       # just assume this is another server endpoint, due to short time, i put it in same server context
         proxy_pass http://127.0.0.1:9898/proxy_endpoint?rs=$filterRs;
       }
     }
