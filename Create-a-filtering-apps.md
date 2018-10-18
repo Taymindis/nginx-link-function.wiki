@@ -16,31 +16,38 @@ ngx_http_c_func_call myCall respTo=myCallResult;
 1. Let's config your nginx.conf file
 
 ```nginx
- server {
-       listen       9898;
-       server_name  somename  alias  another.alias;
-      location / {
-           root   html;
-           index  index.html index.htm;
-      }
+ 
+server {
 
-      ngx_http_c_func_link_lib '/etc/nginx/apps/librequestfilter.so';
+	listen 9898;
+	server_name somename alias another.alias;
+	location / {
 
-      location /proxy_endpoint {
-        if ( $arg_rs = "PASSED" ) {
-           return 200 $arg_rs;
-        }
+		root html;
+		index index.html index.htm;
+	}
 
-        if ( $arg_rs = "FAILED" ) {
-           return 405 $arg_rs;
-        }
-        return 405 $arg_rs;
-      }
-      location /proxy_filter {
-        ngx_http_c_func_call 'tryRequestFilter' respTo=filterRs;
-        proxy_pass http://127.0.0.1:9898/proxy_endpoint?rs=$filterRs;
-      }
-    }
+	ngx_http_c_func_link_lib '/etc/nginx/apps/librequestfilter.so';
+
+	location /proxy_endpoint {
+
+		if ( $arg_rs = "PASSED" ) {
+
+			return 200 $arg_rs;
+		}
+
+		if ( $arg_rs = "FAILED" ) {
+
+			return 405 $arg_rs;
+		}
+		return 405 $arg_rs;
+	}
+	location /proxy_filter {
+
+		ngx_http_c_func_call 'tryRequestFilter' respTo=filterRs;
+		proxy_pass http://127.0.0.1:9898/proxy_endpoint?rs=$filterRs;
+	}
+}
 
 ```
 
