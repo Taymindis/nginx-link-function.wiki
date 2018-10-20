@@ -18,32 +18,38 @@ ngx_http_c_func_call myCall respTo=myCallResult;
 ```nginx
  
 server {
-       listen       8888;
-       server_name  somename  alias  another.alias;
-      location / {
-           root   html;
-           index  index.html index.htm;
-      }
 
-      ngx_http_c_func_link_lib '/etc/nginx/apps/librequestfilter.so';
+	listen 8888;
+	server_name somename alias another.alias;
+	location / {
 
-      location /proxy_endpoint {
-        if ( $arg_rs = "passed" ) {
-          return 200 $arg_rs;
-        }
-        if ( $arg_rs = "failed" ) {
-          return 405 $arg_rs;
-        }
-        return 405 $arg_rs;
+		root html;
+		index index.html index.htm;
+	}
 
-      }
+	ngx_http_c_func_link_lib '/etc/nginx/apps/librequestfilter.so';
 
-      location /proxy_filter {
-        ngx_http_c_func_call 'tryRequestFilter' respTo=filterRs;
-        proxy_pass http://127.0.0.1:8888/proxy_endpoint?rs=$filterRs;           
+	location /proxy_endpoint {
 
-      }
-    }
+		if ( $arg_rs = "passed" ) {
+
+			return 200 $arg_rs;
+		}
+		if ( $arg_rs = "failed" ) {
+
+			return 405 $arg_rs;
+		}
+		return 405 $arg_rs;
+
+	}
+
+	location /proxy_filter {
+
+		ngx_http_c_func_call 'tryRequestFilter' respTo=filterRs;
+		proxy_pass http://127.0.0.1:8888/proxy_endpoint?rs=$filterRs;
+
+	}
+}
 
 ```
 
