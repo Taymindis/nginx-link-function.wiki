@@ -43,13 +43,6 @@ server {
         proxy_pass http://127.0.0.1:8888/proxy_endpoint?rs=$filterRs;           
 
       }
-
-
-       location /livetraffic-service/rest/getRoute {
-          access_log  logs/access.log  main;
-          return 200 "DONE";
-       }
-
     }
 
 ```
