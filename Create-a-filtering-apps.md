@@ -12,7 +12,7 @@ ngx_http_c_func_call myCall respTo=myCallResult;
 
 ## From here I will giving the example how benefit of this for, if you are trying to filter something before pass to the endpoint to reduce endpoint heavy anonymous request issue. This might be your choice. I will giving a small example of how it works.
 
-#### _if you have not installed this module yet, please go to [installation of nginx-c-function](https://github.com/Taymindis/nginx-c-function#installation) before come to this stage_
+#### _if you have not installed this module yet, please go to [installation of nginx-c-function](https://github.com/Taymindis/nginx-c-function#installation) before come to this step_
 
 
 1. Let's config your nginx.conf file
