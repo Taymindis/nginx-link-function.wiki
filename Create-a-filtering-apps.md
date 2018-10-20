@@ -50,14 +50,6 @@ server {
           return 200 "DONE";
        }
 
-       location /status {
-          access_log off;
-
-          vhost_traffic_status_bypass_limit on;
-          vhost_traffic_status_bypass_stats on;
-          vhost_traffic_status_display;
-          vhost_traffic_status_display_format html;
-       }
     }
 
 ```
