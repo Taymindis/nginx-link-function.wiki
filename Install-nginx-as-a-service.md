@@ -2,9 +2,9 @@
 
 Pre-requisite
 
-**config:      /etc/nginx/nginx.conf or other?**
+_**config:      /etc/nginx/nginx.conf or other?**_
 
-**pidfile:     /var/run/nginx.pid or other?**
+_**pidfile:     /var/run/nginx.pid or other?**_
 
 
 ```sh
