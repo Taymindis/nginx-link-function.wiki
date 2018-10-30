@@ -133,3 +133,9 @@ case "$1" in
         exit 2
 esac
 ```
+
+```bash
+sudo cp nginx /etc/init.d/
+sudo chkconfig --add nginx
+chkconfig nginx on
+```
