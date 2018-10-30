@@ -3,6 +3,7 @@
 Pre-requisite
 
 **config:      /etc/nginx/nginx.conf or other?**
+
 **pidfile:     /var/run/nginx.pid or other?**
 
 
