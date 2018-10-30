@@ -144,5 +144,5 @@ esac
 ```bash
 sudo cp nginx /etc/init.d/
 sudo chkconfig --add nginx
-chkconfig nginx on
+sudo chkconfig nginx on
 ```
