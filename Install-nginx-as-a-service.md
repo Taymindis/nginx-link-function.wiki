@@ -1,5 +1,11 @@
 [References](https://www.nginx.com/resources/wiki/start/topics/examples/redhatnginxinit/)
 
+Pre-requisite
+
+**config:      /etc/nginx/nginx.conf or other?**
+**pidfile:     /var/run/nginx.pid or other?**
+
+
 ```sh
 #!/bin/sh
 #
