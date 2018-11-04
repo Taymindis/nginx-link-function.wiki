@@ -1,4 +1,4 @@
-### nginx-C-function with AIO threads request feature (has been tested on version 1.13.4 and above)
+### nginx-C-function with AIO threads request feature (has been tested on version 1.13.12 and above)
 
 sometimes one worker only can process one request per time, what if process the heavy app request might slow down the performance due to synchronize process.
 
