@@ -55,3 +55,5 @@ AUTH_FAILED:
 ```bash
 curl --header "userId: foo" --header "userPass: asdasds" http://127.0.0.1:8080/my_simple_authentication
 ```
+
+Full Docs and references [API Documents](https://nginx-c-function.github.io/)
