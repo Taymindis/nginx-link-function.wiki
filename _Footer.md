@@ -1,1 +1,0 @@
-Full Docs and references [API Documents](https://nginx-c-function.github.io/)
