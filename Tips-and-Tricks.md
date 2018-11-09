@@ -99,3 +99,62 @@ void get_user_name_by_user_id(ngx_http_c_func_ctx_t* ctx) {
     }
 }
 ```
+
+## 10. `ngx_http_c_func_add_header_in` for added on header request. `ngx_http_c_func_add_header_out` for added on output header response. For example when using auth directive
+```c
+--- config
+ngx_http_c_func_link_lib "/home/taymindis/github/nginx-c-function/t/libcfuntest.so";
+location /backend {
+    return 200 "Welcome ${arg_userName}";
+}
+location = /auth {
+    internal;
+    ngx_http_c_func_call "my_simple_authentication";
+}
+location = /my_simple_authentication {
+  auth_request /auth;
+  proxy_pass http://127.0.0.1:${server_port}/backend?userName=$http_userName;
+}
+```
+
+```c
+void my_simple_authentication(ngx_http_c_func_ctx_t *ctx) {
+
+    ngx_http_c_func_log_info(ctx, "Authenticating");
+    char *userId = (char*) ngx_http_c_func_get_header(ctx, "userId");
+    char *userPass = (char*) ngx_http_c_func_get_header(ctx, "userPass");
+    char* userName;
+
+    if ( userId == NULL || strlen(userId) == 0) {
+AUTH_FAILED:
+        ngx_http_c_func_write_resp(
+            ctx,
+            403,
+            "403 Authenthication Failed",
+            "text/plain",
+            "",
+            0
+        );
+    } else {
+        userName = login(userId, userPass);
+        /** Add input header for downstream response **/
+        if (userName) {
+            ngx_http_c_func_add_header_in(ctx, "userName", sizeof("userName")-1, userName, strlen(userName));
+        } else {
+            goto AUTH_FAILED;
+        }
+
+        ngx_http_c_func_write_resp(
+            ctx,
+            200,
+            "200 OK",
+            "text/plain",
+            "OK",
+            sizeof("OK")-1
+        );
+    }
+}
+```
+```bash
+curl --header "userId: foo" --header "userPass: asdasds" http://127.0.0.1:8080/my_simple_authentication
+```
