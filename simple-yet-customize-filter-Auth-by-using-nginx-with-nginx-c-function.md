@@ -9,6 +9,8 @@ location = /auth {
     ngx_http_c_func_call "my_simple_authentication";
 }
 location = /my_simple_authentication {
+  ngx_http_c_func_add_req_header userId $arg_userId;
+  ngx_http_c_func_add_req_header userPass $arg_userPass;
   auth_request /auth;
   proxy_pass http://127.0.0.1:${server_port}/backend?userName=$http_userName;
 }
@@ -53,7 +55,7 @@ AUTH_FAILED:
 }
 ```
 ```bash
-curl --header "userId: foo" --header "userPass: asdasds" http://127.0.0.1:8080/my_simple_authentication
+curl http://127.0.0.1:8080/my_simple_authentication?userId=foo&userPass=xxxx
 ```
 
 Full Docs and references [API Documents](https://nginx-c-function.github.io/)
