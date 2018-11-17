@@ -47,12 +47,14 @@ location = /my_simple_authentication {
 ```
 
 There are a lot of directive which able to support routing service, such as:
-
-[addition directive](http://nginx.org/en/docs/http/ngx_http_addition_module.html)
+[proxy directive](http://nginx.org/en/docs/http/ngx_http_proxy_module.html)
 
 [mirror directirve](http://nginx.org/en/docs/http/ngx_http_mirror_module.html)
 
 [auth_request](https://docs.nginx.com/nginx/admin-guide/security-controls/configuring-subrequest-authentication/)
+
+[addition directive](http://nginx.org/en/docs/http/ngx_http_addition_module.html)
+
 
 
 _to be continue how it works with mirror and addition directive_
