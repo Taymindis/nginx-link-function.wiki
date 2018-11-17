@@ -47,6 +47,7 @@ location = /my_simple_authentication {
 ```
 
 There are a lot of directive which able to support routing service, such as:
+
 [proxy directive](http://nginx.org/en/docs/http/ngx_http_proxy_module.html)
 
 [mirror directirve](http://nginx.org/en/docs/http/ngx_http_mirror_module.html)
