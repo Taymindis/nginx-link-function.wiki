@@ -1,4 +1,4 @@
-### nginx-C-function with AIO threads request feature (has been tested on version 1.13.7 and above)
+### nginx-link-function with AIO threads request feature (has been tested on version 1.13.7 and above)
 
 sometimes one worker only can process one request per time, what if process the heavy app request might slow down the performance due to synchronize process.
 
@@ -13,11 +13,11 @@ http {
     server {
         listen 8080;
         aio threads;
-        ngx_http_c_func_link_lib "/etc/nginx/apps/libcfuntest.so";
+        ngx_link_func_lib "/etc/nginx/apps/libcfuntest.so";
 
         location /callme {
-            ngx_http_c_func_call "my_app_simple_get_greeting"; 
-           # ngx_http_c_func_call "my_app_simple_get_greeting" respTo=myRespVariable;
+            ngx_link_func_call "my_app_simple_get_greeting"; 
+           # ngx_link_func_call "my_app_simple_get_greeting" respTo=myRespVariable;
            # return 200 $myRespVariable;
         }
     }
