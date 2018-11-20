@@ -56,6 +56,8 @@ There are a lot of directive which able to support routing service, such as:
 
 [addition directive](http://nginx.org/en/docs/http/ngx_http_addition_module.html)
 
+[ngx_link_func_subrequest](https://github.com/Taymindis/nginx-link-function/wiki/Tips-and-Tricks#10-ngx_link_func_subrequest-directive-for-you-multiple-subrequest-run-parallelasync-or-sequentialsync-using-ngx_link_func_add_header_inctx-or-ngx_link_func_add_req_header-directive-for-communicate-each-service-that-you-have-sub-requesting-to)
+
 
 
 _to be continue how it works with mirror and addition directive_
