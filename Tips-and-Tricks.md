@@ -129,3 +129,30 @@ AUTH_FAILED:
 ```bash
 curl --header "userId: foo" --header "userPass: asdasds" http://127.0.0.1:8080/my_simple_authentication
 ```
+
+
+## 10. _ngx_link_func_subrequest_ directive for you multiple subrequest run parallel(async) or sequential(sync). Using `ngx_link_func_add_header_in(ctx...)` or _ngx_link_func_add_req_header_ directive for communicate each service that you have sub requesting to.
+
+```nginx
+     location /processing2 {
+          
+          proxy_pass "http://.......?mySecretId=${http_mySecretId}";
+      }
+
+      location /processing {
+          ngx_link_func_add_req_header mySecretId "aksldjakldjaklsjdklasjdlkajdlaskd";
+          ngx_link_func_subrequest /processing2 sequential; # waiting the first one
+          ngx_link_func_subrequest /processing2 parallel; # no waiting
+          ngx_link_func_subrequest /processing2 parallel; # no waiting
+          ngx_link_func_subrequest /processing2 parallel; # no waiting
+          ngx_link_func_subrequest /processing2 parallel; # no waiting
+          ngx_link_func_subrequest /processing2 parallel; # no waiting
+
+          ngx_link_func_call "processing_request";  # until all subrequests(parallel/sequential) finished, process main function call
+      }
+```
+
+
+
+
+
