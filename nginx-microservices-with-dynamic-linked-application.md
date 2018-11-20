@@ -1,4 +1,7 @@
-### nginx-link-function has provided the following functions to achieve the communication with other application service. These functions are built in on top of nginx, it is purely based on nginx.
+### nginx-link-function has provided the following functions to achieve the communication with other application service. These functions are built in on top of nginx, it is purely based on nginx. 
+
+##### _this feature is only support for nginx version more than 1.13.3_
+
 ```c
 extern u_char* ngx_link_func_get_header(ngx_link_func_ctx_t *ctx, const char*key);
 extern void* ngx_link_func_get_query_param(ngx_link_func_ctx_t *ctx, const char *key);
