@@ -57,36 +57,7 @@ ngx_link_func_write_resp(
 ngx_link_func_log(debug, ctx, "===Done Response===");
 ```
 
-## 8. `ngx_link_func_set_resp_var` is the method when you just want to store your content to your desired variable which specified in nginx.conf like `ngx_link_func_call "get_user_name_by_user_id" respTo=respUserName`;
-```c
-void get_user_name_by_user_id(ngx_link_func_ctx_t* ctx) {
-    ngx_link_func_log(info, ctx, "%s", "looking for detail");
-    
-    char *resp_content;
-    char *user_name= get_details_by_user_id((char*) ngx_link_func_get_query_param(ctx, "userId"));
-    if(user_name) {
-      resp_content= (char*)ngx_link_func_pcalloc(ctx, sizeof(char) * (strlen(user_name)+1));
-      strcpy(resp_content, user_name)
-    }else {      
-      resp_content= (char*)ngx_link_func_pcalloc(ctx, sizeof("NO DATA")));
-      strcpy(resp_content, "NO DATA");
-    }
-    
-    ngx_link_func_set_resp_var(ctx, resp_content, strlen(user_name));
-}
-```
-For e.g. If you want to get the user name from you application, and use this user name proxy pass to other server, respTo= might be your choice.
-
-```nginx
-
-location /getProfile {
- ngx_link_func_call get_user_name_by_user_id respTo=userName;
- proxy_pass http://my_next_server/getProfileByName?userName=$userName;
-}
-
-```
-
-## 9. `ngx_link_func_strdup` is the best method to duplicate a copy of content, you do not need to free the content as nginx pool will handle it
+## 8. `ngx_link_func_strdup` is the best method to duplicate a copy of content, you do not need to free the content as nginx pool will handle it
 ```c
 void get_user_name_by_user_id(ngx_link_func_ctx_t* ctx) {
     ngx_link_func_log(info, ctx, "%s", "looking for detail");
@@ -100,7 +71,7 @@ void get_user_name_by_user_id(ngx_link_func_ctx_t* ctx) {
 }
 ```
 
-## 10. `ngx_link_func_add_header_in` for added on header request. `ngx_link_func_add_header_out` for added on output header response. For example when using auth directive
+## 9. `ngx_link_func_add_header_in` for added on header request. `ngx_link_func_add_header_out` for added on output header response. For example when using auth directive
 ```c
 --- config
 ngx_link_func_lib "/home/taymindis/github/nginx-link-function/t/libcfuntest.so";
