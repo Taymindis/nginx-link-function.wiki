@@ -52,6 +52,13 @@ void my_processing(ngx_link_func_ctx_t *ctx) {
         sizeof("Accepted") - 1
     );
 }
+void afterDoneVerification(ngx_link_func_ctx_t *ctx) {
+    processVerify(....);
+    if(error) {
+      ngx_link_func_add_header_in(ctx, "verificationFailed", sizeof("verificationFailed") -1 ,  "true", sizeof("true") -1);
+    }
+
+}
 ```
 
 From nginx config, you can setup many way to routing your service to another. For example based on the code login above
