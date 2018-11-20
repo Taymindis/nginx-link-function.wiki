@@ -19,10 +19,10 @@ extern void ngx_link_func_write_resp(
 ### For every nginx-link-function linked application, you may apply the functions above to achieve the inter communication between the services. For example authenthication, you may get the userId,token, and etc from headers.
 
 ```c
-void my_processing(ngx_link_func_ctx_t *ctx) {
+void my_heavy_processing(ngx_link_func_ctx_t *ctx) {
     char *userReceipt= (char*) ngx_link_func_get_header(ctx, "userReceipt");
     if(userReceipt) {
-       processHeavyRequest(.....);       
+       processHeavy(.....);       
     }
     // For every subrequest, you need to have response code 200 or 202 to let nginx understand it did return.
     ngx_link_func_add_header_in(ctx, "userSuccessStatus", sizeof("userSuccessStatus") -1 ,  "true", sizeof("true") -1);
@@ -36,10 +36,10 @@ void my_processing(ngx_link_func_ctx_t *ctx) {
     );
 }
 
-void my_heavy_processing(ngx_link_func_ctx_t *ctx) {
+void my_processing(ngx_link_func_ctx_t *ctx) {
     char *userRequestId= (char*) ngx_link_func_get_query_param(ctx, "userRequestId");
     if(userRequestId) {
-       processHeavyRequest(.....);       
+       processSimple(.....);       
     }
     // For every subrequest, you need to have response code 200 or 202 to let nginx understand it did return.
     ngx_link_func_add_header_in(ctx, "userReceipt", sizeof("userReceipt") -1 ,  "ABC001", sizeof("ABC001") -1);
@@ -65,8 +65,10 @@ location = /my_processing {
     ngx_link_func_call "my_processing";
 }
 location = /my_simple_authentication {
-  ngx_link_func_subrequest /my_processing sequential;
-  ngx_link_func_subrequest /my_heavy_processingparallel;
+  ngx_link_func_subrequest /my_processing sequential; # this will run and wait till finish then proceed to next subrequest
+  ngx_link_func_subrequest /my_heavy_processing parallel; # this will run without waiting other subrequest
+  ngx_link_func_subrequest /my_heavy_processing parallel; # this will run without waiting other subrequest
+  ngx_link_func_subrequest /my_heavy_processing parallel; # this will run without waiting other subrequest
 
   ngx_link_func_call "afterDoneVerification"; # if proxy_pass is given, the response will be ignored, it will route to next phase which is proxy pass, if proxy pass not given, it should have response content
 
