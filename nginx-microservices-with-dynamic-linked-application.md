@@ -16,37 +16,64 @@ extern void ngx_link_func_write_resp(
 ### For every nginx-link-function linked application, you may apply the functions above to achieve the inter communication between the services. For example authenthication, you may get the userId,token, and etc from headers.
 
 ```c
-void my_simple_authentication(ngx_link_func_ctx_t *ctx) {
+void my_processing(ngx_link_func_ctx_t *ctx) {
+    char *userReceipt= (char*) ngx_link_func_get_header(ctx, "userReceipt");
+    if(userReceipt) {
+       processHeavyRequest(.....);       
+    }
+    // For every subrequest, you need to have response code 200 or 202 to let nginx understand it did return.
+    ngx_link_func_add_header_in(ctx, "userSuccessStatus", sizeof("userSuccessStatus") -1 ,  "true", sizeof("true") -1);
+    ngx_link_func_write_resp(
+        ctx,
+        202,
+        NULL,
+        ngx_link_func_content_type_plaintext,
+        "Accepted",
+        sizeof("Accepted") - 1
+    );
+}
 
-    ngx_link_func_log_info(ctx, "Authenticating");
-    char *userId = (char*) ngx_link_func_get_header(ctx, "userId");
-    char *userPass = (char*) ngx_link_func_get_header(ctx, "userPass");
-    char* userInfoJsonStr = processing(userId, userPass);
-
-    // Once success, you may pass your info to other instance to continue your process 
-    ngx_link_func_add_header_in(ctx, "userInfo", sizeof("userInfo")-1, userInfoJsonStr, strlen(userInfoJsonStr));
+void my_heavy_processing(ngx_link_func_ctx_t *ctx) {
+    char *userRequestId= (char*) ngx_link_func_get_query_param(ctx, "userRequestId");
+    if(userRequestId) {
+       processHeavyRequest(.....);       
+    }
+    // For every subrequest, you need to have response code 200 or 202 to let nginx understand it did return.
+    ngx_link_func_add_header_in(ctx, "userReceipt", sizeof("userReceipt") -1 ,  "ABC001", sizeof("ABC001") -1);
+    ngx_link_func_write_resp(
+        ctx,
+        202,
+        NULL,
+        ngx_link_func_content_type_plaintext,
+        "Accepted",
+        sizeof("Accepted") - 1
+    );
 }
 ```
 
 From nginx config, you can setup many way to routing your service to another. For example based on the code login above
 ```nginx
 ngx_link_func_lib "/home/taymindis/github/nginx-link-function/t/libcfuntest.so";
-location /backend {
-    return 200 "Welcome ${arg_userName}";
+location /my_heavy_processing{
+    ngx_link_func_call "my_heavy_processing";
 }
-location = /auth {
+location = /my_processing {
     internal;
-    ngx_link_func_call "my_simple_authentication";
+    ngx_link_func_call "my_processing";
 }
 location = /my_simple_authentication {
-  ngx_link_func_add_req_header userId $arg_userId;
-  ngx_link_func_add_req_header userPass $arg_userPass;
-  auth_request /auth;
-  proxy_pass http://127.0.0.1:${server_port}/backend?userName=$http_userName;
+  ngx_link_func_subrequest /my_processing sequential;
+  ngx_link_func_subrequest /my_heavy_processingparallel;
+
+  ngx_link_func_call "afterDoneVerification"; # if proxy_pass is given, the response will be ignored, it will route to next phase which is proxy pass, if proxy pass not given, it should have response content
+
+  proxy_pass http://127.0.0.1:${server_port}/backendProcess?userSuccessStatus=$http_userSuccessStatus;
 }
 ```
 
 There are a lot of directive which able to support routing service, such as:
+
+[ngx_link_func_subrequest](https://github.com/Taymindis/nginx-link-function/wiki/Tips-and-Tricks#10-ngx_link_func_subrequest-directive-for-you-multiple-subrequest-run-parallelasync-or-sequentialsync-using-ngx_link_func_add_header_inctx-or-ngx_link_func_add_req_header-directive-for-communicate-each-service-that-you-have-sub-requesting-to)
 
 [proxy directive](http://nginx.org/en/docs/http/ngx_http_proxy_module.html)
 
@@ -56,10 +83,7 @@ There are a lot of directive which able to support routing service, such as:
 
 [addition directive](http://nginx.org/en/docs/http/ngx_http_addition_module.html)
 
-[ngx_link_func_subrequest](https://github.com/Taymindis/nginx-link-function/wiki/Tips-and-Tricks#10-ngx_link_func_subrequest-directive-for-you-multiple-subrequest-run-parallelasync-or-sequentialsync-using-ngx_link_func_add_header_inctx-or-ngx_link_func_add_req_header-directive-for-communicate-each-service-that-you-have-sub-requesting-to)
 
 
-
-_to be continue how it works with mirror and addition directive_
-
+_to be continue_
 
