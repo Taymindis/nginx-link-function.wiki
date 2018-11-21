@@ -6,14 +6,6 @@
 extern u_char* ngx_link_func_get_header(ngx_link_func_ctx_t *ctx, const char*key);
 extern void* ngx_link_func_get_query_param(ngx_link_func_ctx_t *ctx, const char *key);
 extern int ngx_link_func_add_header_in(ngx_link_func_ctx_t *ctx, const char *key, size_t keylen, const char *value, size_t val_len );
-extern void ngx_link_func_write_resp(
-    ngx_link_func_ctx_t *ctx,
-    uintptr_t status_code,
-    const char* status_line,
-    const char* content_type,
-    const char* resp_content,
-    size_t resp_len
-);
 ```
 
 ### For every nginx-link-function linked application, you may apply the functions above to achieve the inter communication between the services. For example authenthication, you may get the userId,token, and etc from headers.
@@ -26,6 +18,7 @@ void my_heavy_processing(ngx_link_func_ctx_t *ctx) {
     }
     // For every subrequest, you need to have response code 200 or 202 to let nginx understand it did return.
     ngx_link_func_add_header_in(ctx, "userSuccessStatus", sizeof("userSuccessStatus") -1 ,  "true", sizeof("true") -1);
+// If it is subrequest, the response will be ignored, it only keep headers inputs
     ngx_link_func_write_resp(
         ctx,
         202,
@@ -43,6 +36,7 @@ void my_processing(ngx_link_func_ctx_t *ctx) {
     }
     // For every subrequest, you need to have response code 200 or 202 to let nginx understand it did return.
     ngx_link_func_add_header_in(ctx, "userReceipt", sizeof("userReceipt") -1 ,  "ABC001", sizeof("ABC001") -1);
+// If it is subrequest, the response will be ignored, it only keep headers inputs   
     ngx_link_func_write_resp(
         ctx,
         202,
