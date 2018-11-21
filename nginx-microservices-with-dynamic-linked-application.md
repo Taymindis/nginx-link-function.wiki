@@ -17,6 +17,7 @@ void my_heavy_processing(ngx_link_func_ctx_t *ctx) {
        processHeavy(.....);       
     }
     ngx_link_func_add_header_in(ctx, "userSuccessStatus", sizeof("userSuccessStatus") -1 ,  "true", sizeof("true") -1);
+    // For every subrequest, you should have response code to let nginx understand it did returned.
     ngx_link_func_write_resp(
         ctx,
         202,
@@ -32,9 +33,9 @@ void my_processing(ngx_link_func_ctx_t *ctx) {
     if(userRequestId) {
        processSimple(.....);       
     }
-    // For every subrequest, you need to have response code 200 or 202 to let nginx understand it did return.
     ngx_link_func_add_header_in(ctx, "userReceipt", sizeof("userReceipt") -1 ,  "ABC001", sizeof("ABC001") -1);
 
+    // For every subrequest, you should have response code to let nginx understand it did returned.
     ngx_link_func_write_resp(
         ctx,
         202,
