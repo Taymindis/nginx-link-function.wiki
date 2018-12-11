@@ -142,7 +142,7 @@ curl --header "userId: foo" --header "userPass: asdasds" http://127.0.0.1:8080/m
       location /processing {
           ngx_link_func_add_req_header mySecretId "aksldjakldjaklsjdklasjdlkajdlaskd";
           ngx_link_func_subrequest /processing2 check_status; # waiting 
-          ngx_link_func_call "processing_request";  # until all subrequests(parallel/sequential) finished, process main function call
+          ngx_link_func_call "processing_request";  # until all subrequests(sequential) finished, process main function call
       }
 ```
 
