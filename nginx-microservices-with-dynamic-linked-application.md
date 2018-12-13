@@ -65,7 +65,7 @@ location = /my_processing {
     ngx_link_func_call "my_processing";
 }
 location = /my_simple_authentication {
-  ngx_link_func_subrequest /my_processing check_status incl_body incl_args; # ngx link function subrequest is synchronize call
+  ngx_link_func_subrequest /my_processing check_status incl_body incl_args; # ngx link function subrequest with sync/async way based on the config 
 
   ngx_link_func_call "afterDoneVerification"; # if proxy_pass is given, the response will be ignored, it will route to next phase which is proxy pass, if proxy pass not given, it should have response content
 
