@@ -134,14 +134,21 @@ curl --header "userId: foo" --header "userPass: asdasds" http://127.0.0.1:8080/m
 ## 10. _ngx_link_func_subrequest_ directive for you multiple subrequest run parallel(async) or sequential(sync). Using `ngx_link_func_add_header_in(ctx...)` or _ngx_link_func_add_req_header_ directive for communicate each service that you have sub requesting to.
 
 ```nginx
-     location /processing2 {
+     location /processingSync {
           
           proxy_pass "http://.......?mySecretId=${http_mySecretId}";
       }
 
+     location /processingAsync{
+          
+          proxy_pass "http://.......?mySecretId=${http_mySecretId}";
+          proxy_read_timeout 0s; # async way
+      }
+
       location /processing {
           ngx_link_func_add_req_header mySecretId "aksldjakldjaklsjdklasjdlkajdlaskd";
-          ngx_link_func_subrequest /processing2 check_status; # waiting 
+          ngx_link_func_subrequest /processingSync check_status incl_args incl_body; # waiting 
+          ngx_link_func_subrequest /processingAsync; # no waiting 
           ngx_link_func_call "processing_request";  # until all subrequests(sequential) finished, process main function call
       }
 ```
