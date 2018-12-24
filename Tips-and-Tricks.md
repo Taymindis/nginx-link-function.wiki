@@ -34,8 +34,17 @@ void my_app_simple_post(ngx_link_func_ctx_t *ctx) {
 
 ## 6. `ngx_link_func_init_cycle` and `ngx_link_func_exit_cycle` are reserved function name of each application and they will be triggered when starting nginx and stopping/reload nginx
 
-
-https://github.com/Taymindis/nginx-link-function/wiki/The-init-and-exit-cycle-hooks-in-application-layer
+```c
+void
+ngx_link_func_init_cycle(ngx_link_func_cycle_t* cycle) {
+    ngx_link_func_cyc_log(info, cycle, "%s", "starting:: The stock transaction application");
+}
+void
+ngx_link_func_exit_cycle(ngx_link_func_cycle_t* cyc) {
+    ngx_link_func_cyc_log(info, cyc, "%s\n", "Shutting down or reloading link function admin Application");
+}
+```
+[init and exit cycle with share memory](https://github.com/Taymindis/nginx-link-function/wiki/The-init-and-exit-cycle-hooks-in-application-layer)
 
 ## 7. not need to worry your memory will leak, every response will be duplicated the content
 ```c
