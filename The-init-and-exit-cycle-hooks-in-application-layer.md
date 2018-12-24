@@ -39,7 +39,7 @@ ngx_link_func_exit_cycle(ngx_link_func_cycle_t* cyc) {
     
 /* TODO do whatever you want if nginx reload or stop */
     if( shouldResetStockVersion ) {
-       ngx_link_func_cache_remove(shm, "config_ver");
+       ngx_link_func_cache_remove(shm, "stockVer");
     }
     ngx_link_func_shmtx_unlock(shm);
     
