@@ -32,17 +32,10 @@ void my_app_simple_post(ngx_link_func_ctx_t *ctx) {
 }
 ```
 
-## 6. `ngx_link_func_init` and `ngx_link_func_exit` are reserved function name of each application and they will be triggered when starting nginx and stopping nginx
-```c
-void ngx_link_func_init(ngx_link_func_ctx_t* ctx) {
-    ngx_link_func_log(info, ctx, "%s", "Starting The Application");
-    is_service_on=1;
-}
-void ngx_link_func_exit(ngx_link_func_ctx_t* ctx) {
-    ngx_link_func_log(info, ctx, "%s\n", "Shutting down The Application");
-    is_service_on = 0;
-}
-```
+## 6. `ngx_link_func_init_cycle` and `ngx_link_func_exit_cycle` are reserved function name of each application and they will be triggered when starting nginx and stopping/reload nginx
+
+
+https://github.com/Taymindis/nginx-link-function/wiki/The-init-and-exit-cycle-hooks-in-application-layer
 
 ## 7. not need to worry your memory will leak, every response will be duplicated the content
 ```c
@@ -152,7 +145,6 @@ curl --header "userId: foo" --header "userPass: asdasds" http://127.0.0.1:8080/m
           ngx_link_func_call "processing_request";  # until all subrequests(sequential) finished, process main function call
       }
 ```
-
 
 
 
