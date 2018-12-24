@@ -43,6 +43,6 @@ ngx_link_func_exit_cycle(ngx_link_func_cycle_t* cyc) {
     }
     ngx_link_func_shmtx_unlock(shm);
     
-    ngx_link_func_cyc_log(info, cyc, "%s\n", "Shutting or reloading stock transction application");
+    ngx_link_func_cyc_log(info, cyc, "%s\n", "Shutting or reloading stock transaction application");
 }
 ```
