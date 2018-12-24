@@ -41,7 +41,7 @@ ngx_link_func_init_cycle(ngx_link_func_cycle_t* cycle) {
 }
 void
 ngx_link_func_exit_cycle(ngx_link_func_cycle_t* cyc) {
-    ngx_link_func_cyc_log(info, cyc, "%s\n", "Shutting down or reloading link function admin Application");
+    ngx_link_func_cyc_log(info, cyc, "%s\n", "Shutting down or reloading stock transaction Application");
 }
 ```
 [init and exit cycle with share memory](https://github.com/Taymindis/nginx-link-function/wiki/The-init-and-exit-cycle-hooks-in-application-layer)
