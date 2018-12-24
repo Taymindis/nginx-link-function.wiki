@@ -37,7 +37,7 @@ ngx_link_func_exit_cycle(ngx_link_func_cycle_t* cyc) {
     shm = cyc->shared_mem;
     ngx_link_func_shmtx_lock(shm);
     
-/* TODO do whatever you want if nginx reload or stop
+/* TODO do whatever you want if nginx reload or stop */
     if( shouldResetStockVersion ) {
        ngx_link_func_cache_remove(shm, "config_ver");
     }
