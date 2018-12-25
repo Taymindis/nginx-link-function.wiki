@@ -186,7 +186,7 @@ ngx_link_func_init_cycle(ngx_link_func_cycle_t* cycle) {
 
 ```c
 void
-ngx_link_func_init_cycle(ngx_link_func_ctx_t* ctx) {
+request_new_stock_details(ngx_link_func_ctx_t* ctx) {
     ngx_link_func_log(info, ctx, "%s", "requesting:: ...");
 
     u_char *cloud_service_api =  ngx_link_func_get_prop(ctx, (char*) "cloud_service_api", sizeof("cloud_service_api") - 1);
