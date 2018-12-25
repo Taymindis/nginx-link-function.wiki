@@ -165,7 +165,11 @@ curl --header "userId: foo" --header "userPass: asdasds" http://127.0.0.1:8080/m
         ngx_link_func_add_prop private_key AbCdEf123456;
         ngx_link_func_add_prop cloud_service_api "http://......";
 
-        ngx_link_func_call ...
+       
+
+       location /requestNewStock {
+         ngx_link_func_call request_new_stock_details;
+       }
      }
 ```
 
