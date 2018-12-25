@@ -158,3 +158,39 @@ curl --header "userId: foo" --header "userPass: asdasds" http://127.0.0.1:8080/m
 
 
 
+## 11. use `ngx_link_func_add_prop` directive for application properties configuration
+
+```nginx
+     server {
+        ngx_link_func_add_prop private_key AbCdEf123456;
+        ngx_link_func_add_prop cloud_service_api "http://......";
+
+        ngx_link_func_call ...
+     }
+```
+
+#### when using it in init the application
+
+```c
+void
+ngx_link_func_init_cycle(ngx_link_func_cycle_t* cycle) {
+    ngx_link_func_cyc_log(info, cycle, "%s", "starting:: ...");
+
+    u_char *pkey =  ngx_link_func_cyc_get_prop(cycle, (char*) "private_key", sizeof("private_key") - 1);
+    ....
+}
+```
+
+
+#### or using it on requesting
+
+```c
+void
+ngx_link_func_init_cycle(ngx_link_func_ctx_t* ctx) {
+    ngx_link_func_log(info, ctx, "%s", "requesting:: ...");
+
+    u_char *cloud_service_api =  ngx_link_func_get_prop(ctx, (char*) "cloud_service_api", sizeof("cloud_service_api") - 1);
+    ....
+}
+```
+
