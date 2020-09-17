@@ -17,8 +17,6 @@ http {
 
         location /callme {
             ngx_link_func_call "my_app_simple_get_greeting"; 
-           # ngx_link_func_call "my_app_simple_get_greeting" respTo=myRespVariable;
-           # return 200 $myRespVariable;
         }
     }
 }
