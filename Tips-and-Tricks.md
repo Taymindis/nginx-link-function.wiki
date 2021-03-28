@@ -133,26 +133,25 @@ curl --header "userId: foo" --header "userPass: asdasds" http://127.0.0.1:8080/m
 ```
 
 
-## 10. ** This has been replaced by using nginx mirror module **  _ngx_link_func_subrequest_ directive for you multiple subrequest run parallel(async) or sequential(sync). Using `ngx_link_func_add_header_in(ctx...)` or _ngx_link_func_add_req_header_ directive for communicate each service that you have sub requesting to.
-
+## 10. Nginx Mirror Module  
 ```nginx
-     location /processingSync {
-          
-          proxy_pass "http://.......?mySecretId=${http_mySecretId}";
-      }
+       location / {
+            mirror /mirror;
+            mirror_request_body off;
+            proxy_set_header HOST backend.com;
+             proxy_pass https://backend.com$uri$is_args$args;
+        }
 
-     location /processingAsync{
-          
-          proxy_pass "http://.......?mySecretId=${http_mySecretId}";
-          proxy_read_timeout 0s; # async way
-      }
-
-      location /processing {
-          ngx_link_func_add_req_header mySecretId "aksldjakldjaklsjdklasjdlkajdlaskd";
-          ngx_link_func_subrequest /processingSync check_status incl_args incl_body; # waiting 
-          ngx_link_func_subrequest /processingAsync; # no waiting 
-          ngx_link_func_call "processing_request";  # until all subrequests(sequential) finished, process main function call
-      }
+        location /mirror {
+            internal;
+            proxy_pass https://backend.com$uri$is_args$args;
+            proxy_set_header X-Original-URI $request_uri;
+            proxy_read_timeout 0s; # async way
+            proxy_set_header HOST backend.com;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        }
 ```
 
 
