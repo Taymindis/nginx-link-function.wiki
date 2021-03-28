@@ -133,7 +133,7 @@ curl --header "userId: foo" --header "userPass: asdasds" http://127.0.0.1:8080/m
 ```
 
 
-## 10. _ngx_link_func_subrequest_ directive for you multiple subrequest run parallel(async) or sequential(sync). Using `ngx_link_func_add_header_in(ctx...)` or _ngx_link_func_add_req_header_ directive for communicate each service that you have sub requesting to.
+## 10. ** This has been replaced by using nginx mirror module **  _ngx_link_func_subrequest_ directive for you multiple subrequest run parallel(async) or sequential(sync). Using `ngx_link_func_add_header_in(ctx...)` or _ngx_link_func_add_req_header_ directive for communicate each service that you have sub requesting to.
 
 ```nginx
      location /processingSync {
