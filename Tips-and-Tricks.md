@@ -134,6 +134,7 @@ curl --header "userId: foo" --header "userPass: asdasds" http://127.0.0.1:8080/m
 
 
 ## 10. Nginx Mirror Module  
+  If you want to consume 1 request and proxy to multiple server, you may use mirror
 ```nginx
        location / {
             mirror /mirror;
